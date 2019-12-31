@@ -16,7 +16,6 @@ All code snippets are in **C#**, except where otherwise stated.
 ## What you can do
 * Develop your own specialized web scraping program or library.
 * Develop a new service for the community.
-* A web crawler.
 * Show results correlated to user input in a web application.
 * Gather data and archive it in a database for data mining. 
-* Gather data and process it via [NLP](https://en.wikipedia.org/wiki/Natural_language_processing) or other AI technologies.
+* Gather data and process it via [NLP](https://en.wikipedia.org/wiki/Natural_language_processing) or similar technologies.

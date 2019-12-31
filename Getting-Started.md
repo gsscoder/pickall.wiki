@@ -22,7 +22,7 @@ var context = SearchContext()
                   .With<Uniqueness>()
                   .With<Order>();
 ```
-This will create a context that will search results on Google and DuckDuckGo. URL of results will be unique and ordered by description. Something similar can be easly done using the **F#** friendly constructor:
+This will create a context that will search results on Google and DuckDuckGo. Results will be unique by URL and ordered by description. Something similar can be easly done using the **F#** friendly constructor:
 ```fsharp
 let context = new SearchContext(typeof<Google>,
                                 typeof<DuckDuckGo>,

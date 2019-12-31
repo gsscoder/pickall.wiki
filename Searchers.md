@@ -5,3 +5,9 @@ Task<IEnumerable<ResultInfo>> SearchAsync(string query)
 ```
 
 It's also mandatory to define a constructor that accepts a single `object` parameter, used for the settings of the specific searcher.
+
+## Built-In
+**PickAll** comes with following built-in searchers, that chan be found in `PickAll.Searchers` namespace:
+* **Google**: scrapes first result page of [google.com](https://www.google.com/)
+* **DuckDuckGo**: scrapes first result page of [duckduckgo.com](https://duckduckgo.com/)
+* **Yahoo**:: scrapes first result page of [yahoo.com](https://yahoo.com/)

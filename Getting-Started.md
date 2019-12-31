@@ -34,3 +34,16 @@ There are also other means to configure services, but no result is created until
 var query = "human archetypes";
 var results = await context.SearchAsync(query);
 ```
+
+## Results
+Results of gathered and processed by services are a collection of the immutable type `ResultInfo`, defined with the following public interface:
+```csharp
+public class ResultInfo
+{
+    public string Originator { get; } // The searcher which originated the result.
+    public ushort Index { get; } // The result index.
+    public string Url { get; } // The result URL.
+    public string Description { get; } // The result description.
+    public object Data { get; } // // Additional data supplied by the service.
+}
+```

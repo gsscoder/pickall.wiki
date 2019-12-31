@@ -10,7 +10,7 @@ PM> Install-Package PickAll -Version 0.17.0-alpha
 ```
 
 ## Context
-Each a predefined set of searches or post processing events must occur on a search context. You can get one using `Default` preconfigured singleton:
+Each a predefined set of searches or post processing events (defined service) must occur on a search context (`SearchContext` type). You can get one using `Default` preconfigured singleton:
 ```csharp
 var context = SearchContext.Default;
 ```
@@ -20,5 +20,17 @@ var context = SearchContext()
                   .With<Goolge>()
                   .With<DuckDuckGo>()
                   .With<Uniqueness>()
-                  .With<Order>()
+                  .With<Order>();
+```
+This will create a context that will search results on Google and DuckDuckGo. URL of results will be unique and ordered by description. Something similar can be easly done using the **F#** friendly constructor:
+```fsharp
+let context = new SearchContext(typeof<Google>,
+                                typeof<DuckDuckGo>,
+                                typeof<Uniqueness>,
+                                typeof<Order>)
+```
+There are also other means to configure services, but no result is created until a call to `SearchAsync`:
+```csharp
+var query = "human archetypes";
+var results = await context.SearchAsync(query);
 ```

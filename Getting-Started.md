@@ -36,7 +36,7 @@ var results = await context.SearchAsync(query);
 ```
 
 ## Results
-Results of gathered and processed by services are a collection of the immutable type `ResultInfo`, defined with the following public interface:
+Results gathered and processed by services are a collection of the immutable type `ResultInfo`, defined with the following public interface:
 ```csharp
 public class ResultInfo
 {

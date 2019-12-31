@@ -31,7 +31,7 @@ let context = new SearchContext(typeof<Google>,
 ```
 There are also other means to configure services, but no result is created until a call to `SearchAsync`:
 ```csharp
-var query = "human archetypes";
+var query = "quantum physics";
 var results = await context.SearchAsync(query);
 ```
 
@@ -46,4 +46,10 @@ public class ResultInfo
     public string Description { get; } // The result description.
     public object Data { get; } // // Additional data supplied by the service.
 }
+```
+After you get your `ResultInfo` collection you can process it the way you want. E.g. using [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/working-with-linq):
+```csharp
+var urls = from result in results
+           where result.Destription.ToLower().Contains("higgs")
+           select result.Url;
 ```

@@ -11,7 +11,6 @@ PM> Install-Package PickAll -Version 0.17.0-alpha
 
 ## Context
 Each a predefined set of searches or post processing events must occur on a search context. You can get one using `Default` preconfigured singleton:
-**C#**:
 ```csharp
 var context = SearchContext.Default;
 ```

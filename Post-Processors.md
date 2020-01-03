@@ -10,6 +10,6 @@ It's also mandatory to define a constructor that accepts a single `object` param
 **PickAll** comes with following built-in post processors, that chan be found in `PickAll.PostProcessors` namespace:
 * **Uniqueness**: removes duplicate results by URL
 * **Order**: orders results placing indexes of same number close by each other
-* **FuzzyMatch**:: compares a string against results descriptions
-* **Improve**:: improves results computing word frequency to perform a subsequent search
-* **Wordify**:: reduces documents identified by results URLs to a collection of words
+* **FuzzyMatch**: compares a string against results descriptions
+* **Improve**: improves results computing word frequency to perform a subsequent search
+* **Wordify**: reduces documents identified by results URLs to a collection of words

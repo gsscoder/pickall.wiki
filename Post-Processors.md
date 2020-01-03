@@ -20,5 +20,5 @@ FuzzyMatch post processors computes (Levenshtein Distance)[https://en.wikipedia.
 var context = SearchContext.Default
                     .With<FuzzyMatch>(new FuzzyMatchSettings {
                         Text = options.FuzzyMatch,
-                        MaximumDistance = 10 }); // MinimumDistance defualt is 0
+                        MaximumDistance = 10 }); // MinimumDistance default is 0
 ```

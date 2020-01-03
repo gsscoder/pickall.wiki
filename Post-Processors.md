@@ -45,7 +45,7 @@ var context = SearchContext.Default
                             NoiseLength = 3}); // Textify doesn't support NoiseLength
 ```
 Data is presented in different ways:
-```
+```csharp
 var result = results.First();
 // Wordify
 IEnumerable<string> words = (WordifyData)result.Data).Words;

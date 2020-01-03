@@ -12,8 +12,8 @@ It's also mandatory to define a constructor that accepts a single `object` param
 * **Order**: orders results placing indexes of same number close by each other
 * [FuzzyMatch](#FuzzyMatch): compares a string against results descriptions
 * [Improve](#Improve): improves results computing word frequency to perform a subsequent search
-* **Wordify**: reduces documents of results URLs to a collection of words
-* **Textify**: extract all text from documents of results URLs
+* [Wordify](#Wordify-and-Textify): reduces documents of results URLs to a collection of words
+* [Textify](#Wordify-and-Textify): extract all text from documents of results URLs
 
 ## FuzzyMatch
 FuzzyMatch post processors computes (Levenshtein Distance)[https://en.wikipedia.org/wiki/Levenshtein_distance] between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
@@ -35,3 +35,12 @@ var context = SearchContext.Default
 ```
 In this case it will consider only first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
 
+## Wordify and Textify
+Woridfy and Textify both extract all text from results URLs and are configured in a very similar way. It follows a configuration sample:
+```csharp
+var context = SearchContext.Default
+                    .With<Wordify>(
+                        new WordifySettings {
+                            IncludeTitle = true,
+                            NoiseLength = 3}); // Textify doesn't support NoiseLength
+```

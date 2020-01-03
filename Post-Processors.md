@@ -44,3 +44,12 @@ var context = SearchContext.Default
                             IncludeTitle = true,
                             NoiseLength = 3}); // Textify doesn't support NoiseLength
 ```
+Data is presented in different ways:
+```
+var result = results.First();
+// Wordify
+IEnumerable<string> words = (WordifyData)result.Data).Words;
+// Textify
+string text = (Textify)result.Data).Text;
+```
+You will prefer `Textify` when you need to process the text directly and `Wordify` if you're interested in words only.

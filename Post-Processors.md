@@ -36,7 +36,7 @@ var context = SearchContext.Default
 In this case it will consider only first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
 
 ## Wordify and Textify
-Woridfy and Textify both extract all text from results URLs and are configured in a very similar way. It follows a configuration sample:
+Wordify and Textify both extract all text from results URLs and are configured in a very similar way. It follows a configuration sample:
 ```csharp
 var context = SearchContext.Default
                     .With<Wordify>(

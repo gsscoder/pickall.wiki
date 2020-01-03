@@ -11,8 +11,9 @@ It's also mandatory to define a constructor that accepts a single `object` param
 * **Uniqueness**: removes duplicate results by URL
 * **Order**: orders results placing indexes of same number close by each other
 * [FuzzyMatch](#FuzzyMatch): compares a string against results descriptions
-* **Improve**: improves results computing word frequency to perform a subsequent search
-* **Wordify**: reduces documents identified by results URLs to a collection of words
+* [Improve](#Improve): improves results computing word frequency to perform a subsequent search
+* **Wordify**: reduces documents of results URLs to a collection of words
+* **Textify**: extract all text from documents of results URLs
 
 ## FuzzyMatch
 FuzzyMatch post processors computes (Levenshtein Distance)[https://en.wikipedia.org/wiki/Levenshtein_distance] between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
@@ -22,3 +23,15 @@ var context = SearchContext.Default
                         Text = options.FuzzyMatch,
                         MaximumDistance = 10 }); // MinimumDistance default is 0
 ```
+
+## Improve
+Improve post processors reduces results descriptions to words, than computes the more frequent to use these in a subsequent search. Is configured as follows:
+```csharp
+var context = SearchContext.Default
+                    .With<Improve>(
+                        new ImproveSettings {
+                            WordCount = 2,
+                            NoiseLength = 3});
+```
+In this case it will consider only first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
+

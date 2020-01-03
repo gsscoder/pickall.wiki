@@ -52,4 +52,4 @@ IEnumerable<string> words = (WordifyData)result.Data).Words;
 // Textify
 string text = (Textify)result.Data).Text;
 ```
-You will prefer `Textify` when you need to process the text directly and `Wordify` if you're interested in words only.
+You will prefer `Textify` when you need to process the text directly, since by default it doesn't sanitize text (property `TextifySettings.SanitizeText`). You will opt for `Wordify` if you're interested in sanitized (only alphanumeric) words only.

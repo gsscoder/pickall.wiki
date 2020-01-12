@@ -52,3 +52,34 @@ Although **PickAll** kernel can pass you everything, it's recommended to follow 
   - Should be defined as `struct` or at least as `sealed class`.
 - Content
   - May contain all automatic properties you need.
+It follows and example of declaration and how you shuld be accessed within your searcher:
+```csharp
+public struct MySearcherSettings
+{
+    public bool DeepSearch { get; set; } // whatever it means
+}
+
+public class MySearcher : Searcher
+{
+    private readonly MySearcherSettings _settings;
+
+    public MySearcher(object settings) : base(settings)  
+    {
+        if (!(settings is MySearcherSettings)) {
+            throw new NotSupportedException(
+                $"{nameof(settings)} must be of {nameof(MySearcherSettings)} type");
+        }
+        _settings = (TextifySettings)Settings;
+    }
+
+    public override async Task<IEnumerable<ResultInfo>> SearchAsync(string query)
+    {
+        if (_settings.DeepSearch) {
+            // Perform deep search
+        }
+        esle {
+            // Perform normal search
+        }
+    }
+}
+```

@@ -1,5 +1,5 @@
 ## Manifesto
-Like project *motto* says **PickAll** is both **modular** and **extensible**, this means you can develop service in form or **searchers** or **post processors**. 
+Like the project *motto* says **PickAll** is both **modular** and **extensible**, this means you can develop service in form or **searchers** or **post processors**. 
 
 ## Prerequisites
 To develop a **PickAll** service you can use any **.NET language**.

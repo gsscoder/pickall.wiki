@@ -69,7 +69,7 @@ public class MySearcher : Searcher
             throw new NotSupportedException(
                 $"{nameof(settings)} must be of {nameof(MySearcherSettings)} type");
         }
-        _settings = (TextifySettings)Settings;
+        _settings = (MySearcherSettings)Settings;
     }
 
     public override async Task<IEnumerable<ResultInfo>> SearchAsync(string query)

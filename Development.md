@@ -108,9 +108,17 @@ public class MyPostProcessor : PostProcessor
 {
     public override IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
     {
-        foreach (var r in results) {
-            yield return new ResultInfo(r.Originator, r.Index, r.Url, r.Description,
-                new MyPostProcessorData { Abstract = MyScraper.ExtractAbstract(r.Url) });
+        foreach (var result in results) {
+            yield return result.Clone(
+                new MyPostProcessorData { Abstract = MyScraper.ExtractAbstract(result.Url) });
     }
 }
 ```
+
+### Behaviour
+- Should (or better **must**) number results increasing `ResultInfo.Index` property.
+- Should create results using `Searcher.CreateResult` protected method.
+- Should not produce more results that ones assigned by **PickAll** kernel.
+  - This can be done inspecting `MaximumResults` property accessible via `Searcher.Policy` (of type [RuntimePolicy](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimePolicy.cs)).
+  - Results should be limited as soon as possible. Avoid genereting them all and then returning a subset.
+- Should not produce to much results by default. **PickAll** is designed to be used with multiple searchers and joining results, producing a long list of results violates its founding philosophy.

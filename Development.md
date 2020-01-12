@@ -45,7 +45,7 @@ In this example we scrape fake Somewhere search engine inject a `query` into `so
 ### Settings Type
 Although **PickAll** kernel can pass you everything, it's recommended to follow the same design of built-in types.
 - Source
-  - As for the _Data Type_ (which we'll talk about later) the class should be defined in the same source file of the service.
+  - As for the [Data Type](#Data-Type) (which we'll talk about later) the class should be defined in the same source file of the service.
 - Name
   - The name the name of the service with `Settings` suffix. Following previous example, it will be `MySearcherSettings`.
 - Value Type

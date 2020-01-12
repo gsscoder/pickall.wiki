@@ -10,7 +10,7 @@ All code snippets are in **C#**, except where otherwise stated.
 * It's **batteries included** and easy to use.
 * Avoid you boring yourself with *web scraping* implementation details.
 * It's highly configurable and fully extensible.
-* [AngleSharp](https://anglesharp.github.io/) is part of **PickAll** kernel, solid and performant.
+* [AngleSharp](https://anglesharp.github.io/) library, robust and performant, is part of **PickAll** kernel.
 * It's fun! Pick data from the web play with **F#** scripts.
 
 ## What you can do

@@ -97,3 +97,20 @@ A **PickAll** _Data Type_ is used to add additional data to each result. It's no
   - Should be defined as `struct` or at least as `sealed class`.
 - Content
   - May contain all automatic properties you need, but normalizze one is suffice.
+It follows an example for an hypothetical `MyPostProcessor`:
+```csharp
+public struct MyPostProcessorData
+{
+    public string Abstract { get; set; }
+}
+
+public class MyPostProcessor : PostProcessor
+{
+    public override IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
+    {
+        foreach (var r in results) {
+            yield return new ResultInfo(r.Originator, r.Index, r.Url, r.Description,
+                new MyPostProcessorData { Abstract = MyScraper.ExtractAbstract(r.Url) });
+    }
+}
+```

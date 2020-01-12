@@ -85,3 +85,4 @@ public class MySearcher : Searcher
     }
 }
 ```
+Please follow this design, but if you prefer doing it differently choose something meaningful. E.g.: don't require to pass a `bool` (value of _deep search_ setting), a **dictionary**, a **dynamic** or **anonymous** type are all better alternatives.

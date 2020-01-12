@@ -90,7 +90,7 @@ Please follow this design, but if you prefer doing it different way choose somet
 ### Data Type
 A **PickAll** _Data Type_ is used to add additional data to each result. It's normally produced by a post processor, but nothing forbids producing additional data directly in a searcher service. It's main purpose is to to encapsulate a result, avoiding the bad practice to populating `ResultInfo.Data` directly.
 - Source
-  - As for the [Settings Type](#Settings Type) the class should be defined in the same source file of the searcher.
+  - As for the [Settings Type](#Settings-Type) the class should be defined in the same source file of the searcher.
 - Name
   - The name the name of the service with `Data` suffix. Following previous example, it will be `MySearcherData`.
 - Value Type

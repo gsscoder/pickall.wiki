@@ -11,7 +11,7 @@ A minimal knowledge of **AngleSharp** is required (including basics of [HTML DOM
 This my [blog post](https://gsscoder.github.io/scraping-google-with-anglesharp/) on AngleSharp maybe of some help.
 
 ## Searcher
-To be a **PickAll* searcher a type mush inherit from [Searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searcher.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/Searchers) which you can take as example.
+To be a **PickAll** searcher a type mush inherit from [Searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searcher.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/Searchers) which you can take as example.
 
 A searcher must implement and mark **async** `Task<IEnumerable<ResultInfo>> SearchAsync(string)` method and supply a constructor that accepts a `System.Object` type. The latter is used to allow the searcher to consume an instance of configuration settings.
 

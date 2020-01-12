@@ -42,17 +42,17 @@ public class MySearcher : Searcher
 ```
 In this example we scrape fake Somewhere search engine inject a `query` into `some_form` via `query_field`. Than we exclude URL that starts whith HTTP scheme. This is essentially what is done [Bing searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searchers/Bing.cs) to avoid returning UI links.
 
-## Settings Type
+### Settings Type
 Although **PickAll** kernel can pass you everything, it's recommended to follow the same design of built-in types.
 - Source
-  - As for the _Data Type_ (which we'll talk about later) the class should be defined in the same source file of the searcher.
+  - As for the _Data Type_ (which we'll talk about later) the class should be defined in the same source file of the service.
 - Name
-  - The name the name of the searcher with `Settings` suffix. Following previous example, it will be `MySearcherSettings`.
+  - The name the name of the service with `Settings` suffix. Following previous example, it will be `MySearcherSettings`.
 - Value Type
   - Should be defined as `struct` or at least as `sealed class`.
 - Content
   - May contain all automatic properties you need.
-It follows and example of declaration and how you shuld be accessed within your searcher:
+It follows and example of declaration and how you shuld be accessed within your searcher service:
 ```csharp
 public struct MySearcherSettings
 {
@@ -86,3 +86,14 @@ public class MySearcher : Searcher
 }
 ```
 Please follow this design, but if you prefer doing it different way choose something meaningful. E.g.: don't require to pass a `bool` (value of _deep search_ setting), a **dictionary**, a **dynamic** or **anonymous** type are all better alternatives.
+
+### Data Type
+A **PickAll** _Data Type_ is used to add additional data to each result. It's normally produced by a post processor, but nothing forbids producing additional data directly in a searcher service. It's main purpose is to to encapsulate a result, avoiding the bad practice to populating `ResultInfo.Data` directly.
+- Source
+  - As for the [Settings Type](#Settings Type) the class should be defined in the same source file of the searcher.
+- Name
+  - The name the name of the service with `Data` suffix. Following previous example, it will be `MySearcherData`.
+- Value Type
+  - Should be defined as `struct` or at least as `sealed class`.
+- Content
+  - May contain all automatic properties you need, but normalizze one is suffice.

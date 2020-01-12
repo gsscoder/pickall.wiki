@@ -76,9 +76,11 @@ public class MySearcher : Searcher
     {
         if (_settings.DeepSearch) {
             // Perform deep search
+            // ..
         }
         esle {
             // Perform normal search
+            // ...
         }
     }
 }

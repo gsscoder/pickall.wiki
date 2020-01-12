@@ -25,7 +25,7 @@ public class MySearcher : Searcher
 
     public override async Task<IEnumerable<ResultInfo>> SearchAsync(string query)
     {
-        using (var document = await Context.ActiveContext.OpenAsync("https://www.somewehre.com/")) {
+        using (var document = await Context.ActiveContext.OpenAsync("https://www.somewhere.com/")) {
             var form = document.QuerySelector<IHtmlFormElement>("#some_form");
             ((IHtmlInputElement)form["query_field"]).Value = query;
             using (var result = await form.SubmitAsync(form)) {
@@ -40,3 +40,15 @@ public class MySearcher : Searcher
         }
     }
 ```
+In this example we scrape fake Somewhere search engine inject a `query` into `some_form` via `query_field`. Than we exclude URL that starts whith HTTP scheme. This is essentially what is done [Bing searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searchers/Bing.cs) to avoid returning UI links.
+
+## Settings Type
+Although **PickAll** kernel can pass you everything, it's recommended to follow the same design of built-in types.
+- Source
+  - As for the _Data Type_ (which we'll talk about later) the class should be defined in the same source file of the searcher.
+- Name
+  - The name the name of the searcher with `Settings` suffix. Following previous example, it will be `MySearcherSettings`.
+- Value Type
+  - Should be defined as `struct` or at least as `sealed class`.
+- Content
+  - May contain all automatic properties you need.

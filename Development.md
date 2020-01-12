@@ -96,7 +96,7 @@ A **PickAll** _Data Type_ is used to add additional data to each result. It's no
 - Value Type
   - Should be defined as `struct` or at least as `sealed class`.
 - Content
-  - May contain all automatic properties you need, but normalizze one is suffice.
+  - May contain all automatic properties you need, but normally one is suffice.
 It follows an example for an hypothetical `MyPostProcessor`:
 ```csharp
 public struct MyPostProcessorData

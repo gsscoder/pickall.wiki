@@ -16,7 +16,7 @@ It's also mandatory to define a constructor that accepts a single `object` param
 * [Textify](#Wordify-and-Textify): extract all text from documents of results URLs
 
 ## FuzzyMatch
-FuzzyMatch post processors computes (Levenshtein Distance)[https://en.wikipedia.org/wiki/Levenshtein_distance] between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
+FuzzyMatch post processors computes [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
 ```csharp
 var context = SearchContext.Default
                     .With<FuzzyMatch>(new FuzzyMatchSettings {

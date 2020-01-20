@@ -7,7 +7,7 @@ IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
 It's also mandatory to define a constructor that accepts a single `object` parameter, used for the settings of the specific post processor.
 
 ## Built-In
-**PickAll** comes with following built-in post processors, that chan be found in `PickAll.PostProcessors` namespace:
+**PickAll** comes with following built-in post processors:
 * **Uniqueness**: removes duplicate results by URL
 * **Order**: orders results placing indexes of same number close by each other
 * [FuzzyMatch](#FuzzyMatch): compares a string against results descriptions

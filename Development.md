@@ -13,7 +13,7 @@ This my [blog post](https://gsscoder.github.io/scraping-google-with-anglesharp/)
 ## Searcher
 To be a **PickAll** searcher a type mush inherit from the [Searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searcher.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/Searchers) which you can take as example.
 
-A searcher must implement and mark **async** `Task<IEnumerable<ResultInfo>> SearchAsync(string)` method and supply a constructor that accepts a `System.Object` type. The latter is used to allow the searcher to consume an instance of configuration settings.
+A searcher must implement and mark **async** `Task<IEnumerable<ResultInfo>> SearchAsync(string)` method and supply a constructor that accepts a `System.Object` type. The latter is used to allow the searcher to consume an instance of its configuration settings.
 
 It follows an example:
 ```csharp
@@ -39,6 +39,7 @@ public class MySearcher : Searcher
             }
         }
     }
+}
 ```
 In this example we scrape fake Somewhere search engine inject a `query` into `some_form` via `query_field`. Than we exclude URL that starts whith HTTP scheme. This is essentially what is done [Bing searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searchers/Bing.cs) to avoid returning UI links.
 

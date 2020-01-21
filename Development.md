@@ -149,7 +149,7 @@ This is the actual code of `Uniqueness` post processor. It simply remove duplica
 There's no difference at all between post processor and search on how both treat configuration. So please refer to previous [Settings Type](Development#Settings-Type) paragraph.
 
 ### Data Type
-We can say the same thing about the data produced by post processor. Again please refer previous [Data Type](Development#Data-Type) paragraph.
+We can say the same thing about the data produced by a post processor. Again please refer previous [Data Type](Development#Data-Type) paragraph.
 
 ### Behaviour
 - Should (or better **must**) not overwhelm the post processing chain with extens heavy computations.

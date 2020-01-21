@@ -123,3 +123,34 @@ public class MyPostProcessor : PostProcessor
   - This can be done inspecting `MaximumResults` property accessible via `Searcher.Policy` (of type [RuntimePolicy](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimePolicy.cs)).
   - Results should be limited as soon as possible. Avoid genereting them all and then returning a subset.
 - Should not produce too much results by default. **PickAll** is designed to be used with multiple searchers and join results. Producing a too long list of results violates its _founding philosophy_.
+
+## Post Processor
+A **PickAll** post processor a type mush inherit from the [PostProcessor](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessor.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/PostProcessors) which you can take as example.
+
+Post processors must implement and mark **async** `IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)` method and supply a constructor that accepts a `System.Object` type. It's used to allow the post processor to consume an instance of its configuration settings.
+
+It follows an example:
+```csharp
+public class Uniqueness : PostProcessor
+{
+    public Uniqueness(object settings) : base(settings)
+    {
+    }
+
+    public override IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
+    {
+        return results.DistinctBy(result => result.Url);
+    }
+}
+```
+This is the actual code of `Uniqueness` post processor. It simply remove duplicates processing all results with a single method call. Anyway it's not uncommon for a post processor performing a more elaborated set of operations and produce results using `yield return` (like in [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs)).
+
+### Settings Type
+There's no difference at all between post processor and search on how these services treat configuration. So please refer to previous [Setings Type](Development#Settings-Type) paragraph.
+
+### Data Type
+We can say the same thing about the data produced by post processor. Again please refer previous [Data Type](Development#Data-Type) paragraph.
+
+### Behaviour
+- Should (or better **must**) not overwhelm the post processing chain with extens heavy computations.
+- Should provide a mean to limit the data to process (see [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs) and [Wordify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Wordify.cs) source code).

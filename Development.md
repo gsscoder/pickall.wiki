@@ -146,7 +146,7 @@ public class Uniqueness : PostProcessor
 This is the actual code of `Uniqueness` post processor. It simply remove duplicates processing all results with a single method call. Anyway it's not uncommon for a post processor performing a more elaborated set of operations and produce results using `yield return` (like in [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs)).
 
 ### Settings Type
-There's no difference at all between post processor and search on how these services treat configuration. So please refer to previous [Setings Type](Development#Settings-Type) paragraph.
+There's no difference at all between post processor and search on how both treat configuration. So please refer to previous [Setings Type](Development#Settings-Type) paragraph.
 
 ### Data Type
 We can say the same thing about the data produced by post processor. Again please refer previous [Data Type](Development#Data-Type) paragraph.

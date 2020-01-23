@@ -4,7 +4,7 @@ Like the project *motto* says **PickAll** is both **modular** and **extensible**
 ## Prerequisites
 To develop a **PickAll** service you can use any **.NET language**.
 
-Searchers are meant to scrape the web and this is why you have access to `IBrowsingContext` from [AngleSharp](https://anglesharp.github.io/) library via `ActiveContext` property (which is a property of the `SearchContext` bound to your service, in turn available via `Context` property).
+Searchers are meant to scrape the web and this is why you have access to `IBrowsingContext` from [AngleSharp](https://anglesharp.github.io/) library via `Browsing` property (which is a property of the `SearchContext` bound to your service, in turn available via `Context` property).
 
 A minimal knowledge of **AngleSharp** is required (including basics of [HTML DOM](https://en.wikipedia.org/wiki/Document_Object_Model) and possibly [CSS Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)).
 
@@ -25,7 +25,7 @@ public class MySearcher : Searcher
 
     public override async Task<IEnumerable<ResultInfo>> SearchAsync(string query)
     {
-        using (var document = await Context.ActiveContext.OpenAsync("https://www.somewhere.com/")) {
+        using (var document = await Context.Browsing.OpenAsync("https://www.somewhere.com/")) {
             var form = document.QuerySelector<IHtmlFormElement>("#some_form");
             ((IHtmlInputElement)form["query_field"]).Value = query;
             using (var result = await form.SubmitAsync(form)) {

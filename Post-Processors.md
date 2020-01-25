@@ -15,7 +15,7 @@ It's also **mandatory** to define a constructor that accepts a single `object` p
 * [Textify](#Wordify-and-Textify): extract all text from documents of results URLs.
 
 ## FuzzyMatch
-FuzzyMatch post processors computes [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
+`FuzzyMatch` post processors computes [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:
 ```csharp
 var context = SearchContext.Default
                     .With<FuzzyMatch>(new FuzzyMatchSettings {
@@ -24,7 +24,7 @@ var context = SearchContext.Default
 ```
 
 ## Improve
-Improve post processors reduces results descriptions to words, than computes the more frequent to use these in a subsequent search. Is configured as follows:
+Improve post processors reduces results descriptions to words, than computes the more frequent to use these in a subsequent search. It's configured as follows:
 ```csharp
 var context = SearchContext.Default
                     .With<Improve>(
@@ -34,21 +34,21 @@ var context = SearchContext.Default
 ```
 In this case it will consider only first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
 
-## Wordify and Textify
-Wordify and Textify both extract all text from results URLs and are configured in a very similar way. It follows a configuration sample:
+## Textify
+`Textify` extracts all text from each URL of results. It follows a configuration sample:
 ```csharp
 var context = SearchContext.Default
-                    .With<Wordify>(
-                        new WordifySettings {
+                    .With<Textify>(
+                        new TextifySettings {
                             IncludeTitle = true,
                             NoiseLength = 3}); // Textify doesn't support NoiseLength
 ```
 Data is presented in different ways:
 ```csharp
-var result = results.First();
+ResultInfo result = results.First();
 // Wordify
 IEnumerable<string> words = (WordifyData)result.Data).Words;
 // Textify
 string text = (Textify)result.Data).Text;
 ```
-You will prefer `Textify` when you need to process the text directly without alterations, since by default it doesn't sanitize text (set `TextifySettings.SanitizeText` to `true`, will guarantee only alphanumeric text). You will opt for `Wordify` if you're interested in sanitized words only.
+By default `Textify` doesn't sanitize text (set `TextifySettings.SanitizeText` to `true`, will guarantee only alphanumeric text).

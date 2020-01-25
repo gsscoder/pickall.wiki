@@ -4,7 +4,7 @@ A post processor service is a type that configured in a `SearchContext` will pro
 IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
 ```
 
-It's also mandatory to define a constructor that accepts a single `object` parameter, used for the settings of the specific post processor.
+It's also **mandatory** to define a constructor that accepts a single `object` parameter, used for the settings of the specific post processor.
 
 ## Built-In
 **PickAll** comes with following built-in post processors:

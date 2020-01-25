@@ -24,7 +24,7 @@ var context = SearchContext.Default
 ```
 
 ## Improve
-Improve post processors reduces results descriptions to words, than computes the more frequent to use these in a subsequent search. It's configured as follows:
+`Improve` post processor reduces results descriptions to words, than computes the more frequents to be used in the query of a subsequent search. It's configured as follows:
 ```csharp
 var context = SearchContext.Default
                     .With<Improve>(
@@ -32,7 +32,7 @@ var context = SearchContext.Default
                             WordCount = 2,
                             NoiseLength = 3});
 ```
-In this case it will consider only first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
+In this case it will consider only the first two more frequent words. All words with a length of 3 caracthers or less will be excluded from the computation.
 
 ## Textify
 `Textify` extracts all text from each URL of results. It follows a configuration sample:

@@ -4,7 +4,7 @@ A sercher service is configured in a `SearchContext` in order to produce a seque
 Task<IEnumerable<ResultInfo>> SearchAsync(string query)
 ```
 
-It's also mandatory to define a constructor that accepts a single `object` parameter, used for the settings of the specific searcher.
+It's also **mandatory** to define a constructor that accepts a single `object` parameter, used for the settings of the specific searcher.
 
 ## Built-In
 **PickAll** comes with following built-in searchers:

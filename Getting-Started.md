@@ -4,7 +4,7 @@ A version quite aligned to GitHub repository can be downloaded from [NuGet](http
 $ dotnet add package PickAll --version 0.23.0-beta
 ```
 This will install the specified version of **PickAll**.
-In a similar way can be done from Visual Studio **Package Manager Console**:
+In a similar way can achieve the same result from Visual Studio **Package Manager Console**:
 ```
 PM> Install-Package PickAll -Version 0.23.0-beta
 ```

@@ -45,6 +45,43 @@ public class MySearcher : Searcher
 ```
 In this example we scrape fake Somewhere search engine inject a `query` into `some_form` via `query_field`. Than we exclude URL that starts whith HTTP scheme. This is essentially what is done [Bing searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searchers/Bing.cs) to avoid returning UI links.
 
+### Behaviour
+- Should (or better **must**) number results increasing `ResultInfo.Index` property.
+- Should create results using `Searcher.CreateResult` protected method.
+- Should not produce more results that ones assigned by **PickAll** kernel.
+  - This can be done inspecting `MaximumResults` property accessible via `Searcher.Policy` (of type [RuntimePolicy](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimePolicy.cs)).
+  - Results should be limited as soon as possible. Avoid genereting them all and then returning a subset.
+- Should not produce too much results by default. **PickAll** is designed to be used with multiple searchers and join results. Producing a too long list of results violates its _founding philosophy_.
+
+## Post Processor
+A **PickAll** post processor a type mush inherit from the [PostProcessor](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessor.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/PostProcessors) which you can take as example.
+
+Post processors must implement and mark **async** `IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)` method and supply a constructor that accepts a `System.Object` type. It's used to allow the post processor to consume an instance of its configuration settings.
+
+It follows an example:
+```csharp
+public class Uniqueness : PostProcessor
+{
+    public Uniqueness(object settings) : base(settings)
+    {
+    }
+
+    public override IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
+    {
+        return results.DistinctBy(result => result.Url);
+    }
+}
+```
+This is the actual code of `Uniqueness` post processor. It simply remove duplicates processing all results with a single method call. Anyway it's not uncommon for a post processor performing a more elaborated set of operations and produce results using `yield return` (like in [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs)).
+
+### Behaviour
+- Should (or better **must**) not overwhelm the post processing chain with extens heavy computations.
+- Should provide a mean to limit the data to process (see [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs) and [Wordify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Wordify.cs) source code).
+
+## Settings and Data Types
+
+Both searchers and post processors may use use a **Settings Type** to recevie a configuration or may produce a **Data Type** to store extra data in results.
+
 ### Settings Type
 Although **PickAll** kernel can pass you everything, it's recommended to follow the same design of built-in types.
 - Source
@@ -88,7 +125,7 @@ public class MySearcher : Searcher
     }
 }
 ```
-Please follow this design, but if you prefer doing it different way choose something meaningful. E.g.: don't require to pass a `bool` (value of _deep search_ setting), a **dictionary**, a **dynamic** or **anonymous** type are all better alternatives.
+Please follow this design, but if you prefer doing it in a different way choose something meaningful. E.g.: don't require to pass a `bool` (in the case of _deep search_ setting), a **dictionary** and **anonymous type** (or even a **dynamic object**) all better alternatives.
 
 ### Data Type
 A **PickAll** _Data Type_ is used to add additional data to each result. It's normally produced by a post processor, but nothing forbids producing additional data directly in a searcher service. It's main purpose is to to encapsulate a result, avoiding the bad practice to populating `ResultInfo.Data` directly.
@@ -99,7 +136,7 @@ A **PickAll** _Data Type_ is used to add additional data to each result. It's no
 - Value Type
   - Should be defined as `struct` or at least as `sealed class`.
 - Content
-  - May contain all automatic properties you need, but normally one is suffice.
+  - May contain all automatic properties you need, but normally one will suffice.
 It follows an example for an hypothetical `MyPostProcessor`:
 ```csharp
 public struct MyPostProcessorData
@@ -117,42 +154,3 @@ public class MyPostProcessor : PostProcessor
     }
 }
 ```
-
-### Behaviour
-- Should (or better **must**) number results increasing `ResultInfo.Index` property.
-- Should create results using `Searcher.CreateResult` protected method.
-- Should not produce more results that ones assigned by **PickAll** kernel.
-  - This can be done inspecting `MaximumResults` property accessible via `Searcher.Policy` (of type [RuntimePolicy](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimePolicy.cs)).
-  - Results should be limited as soon as possible. Avoid genereting them all and then returning a subset.
-- Should not produce too much results by default. **PickAll** is designed to be used with multiple searchers and join results. Producing a too long list of results violates its _founding philosophy_.
-
-## Post Processor
-A **PickAll** post processor a type mush inherit from the [PostProcessor](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessor.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/PostProcessors) which you can take as example.
-
-Post processors must implement and mark **async** `IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)` method and supply a constructor that accepts a `System.Object` type. It's used to allow the post processor to consume an instance of its configuration settings.
-
-It follows an example:
-```csharp
-public class Uniqueness : PostProcessor
-{
-    public Uniqueness(object settings) : base(settings)
-    {
-    }
-
-    public override IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
-    {
-        return results.DistinctBy(result => result.Url);
-    }
-}
-```
-This is the actual code of `Uniqueness` post processor. It simply remove duplicates processing all results with a single method call. Anyway it's not uncommon for a post processor performing a more elaborated set of operations and produce results using `yield return` (like in [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs)).
-
-### Settings Type
-There's no difference at all between post processor and search on how both treat configuration. So please refer to previous [Settings Type](Development#Settings-Type) paragraph.
-
-### Data Type
-We can say the same thing about the data produced by a post processor. Again please refer previous [Data Type](Development#Data-Type) paragraph.
-
-### Behaviour
-- Should (or better **must**) not overwhelm the post processing chain with extens heavy computations.
-- Should provide a mean to limit the data to process (see [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs) and [Wordify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Wordify.cs) source code).

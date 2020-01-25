@@ -1,5 +1,5 @@
 ## Install
-A version quite aligned to GitHub repository can be downloaded from [NuGet](https://www.nuget.org/packages/PickAll). It follows the command of **.NET Core**` CLI tool:
+A version quite aligned to GitHub repository can be downloaded from [NuGet](https://www.nuget.org/packages/PickAll). It follows the command of **.NET Core** CLI tool:
 ```sh
 $ dotnet add package PickAll --version 0.23.0-beta
 ```

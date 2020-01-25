@@ -10,7 +10,7 @@ PM> Install-Package PickAll -Version 0.23.0-beta
 ```
 
 ## Context
-Each a predefined set of searches or post processing events (defined service) must occur on a search context (`SearchContext` type). You can get one using `Default` preconfigured singleton:
+Each predefined set of searches or post processing events (defined service) must occur on a search context (`SearchContext` type). You can get one using `Default` preconfigured singleton:
 ```csharp
 var context = SearchContext.Default;
 ```
@@ -22,7 +22,7 @@ var context = SearchContext()
                   .With<Uniqueness>()
                   .With<Order>();
 ```
-This will create a context that will search results on Google and DuckDuckGo. Results will be unique by URL and ordered by index (this will enforce relevance). Something similar can be easly done using the **F#** friendly constructor:
+This will create a context able to produce results using Google and DuckDuckGo. Results will be unique by URL and ordered by index (this will enforce relevance). Something similar can be easly done using the **F#** friendly constructor:
 ```fsharp
 let context = new SearchContext(typeof<Google>,
                                 typeof<DuckDuckGo>,
@@ -34,9 +34,16 @@ There are also other means to configure services, but no result is created until
 var query = "quantum physics";
 var results = await context.SearchAsync(query);
 ```
+Very similar in **F#**:
+```fsharp
+let query = "quantum physics"
+let results = context.SearchAsync("steve jobs")
+                        |> Async.AwaitTask
+                        |> Async.RunSynchronously
+```
 
 ## Results
-Results gathered and processed by services are a collection of the immutable type `ResultInfo`, defined with the following public interface:
+Results gathered and processed by services are a sequence of the immutable `ResultInfo` type, defined with the following public interface:
 ```csharp
 public class ResultInfo
 {
@@ -47,7 +54,7 @@ public class ResultInfo
     public object Data { get; } // // Additional data supplied by the service.
 }
 ```
-After you get your `ResultInfo` collection you can process it the way you want. E.g. using [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/working-with-linq):
+After you get your `ResultInfo` sequence, you can process it the way you want. E.g. using [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/working-with-linq):
 ```csharp
 var urls = from result in results
            where result.Destription.ToLower().Contains("higgs")

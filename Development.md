@@ -4,11 +4,13 @@ Like the project *motto* says **PickAll** is both **modular** and **extensible**
 ## Prerequisites
 To develop a **PickAll** service you can potentially use any main **.NET language** (**C#**, **F#** and **VB.NET**, _nothing else ha been tested_).
 
-Searchers are meant to scrape the web and this is why you have access to `IBrowsingContext` from [AngleSharp](https://anglesharp.github.io/) library via `Browsing` property (which is a property of the `SearchContext` bound to your service, in turn available via `Context` property).
+Searchers are meant to scrape the web and this is why you have access to `IBrowsingContext` from [AngleSharp](https://anglesharp.github.io/) library via the `Browsing` property (which is a property of the `SearchContext` bound to your service, in turn available via `Context` property).
 
 A minimal knowledge of **AngleSharp** is required (including basics of [HTML DOM](https://en.wikipedia.org/wiki/Document_Object_Model) and possibly [CSS Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)).
 
 This my [blog post](https://gsscoder.github.io/scraping-google-with-anglesharp/) on AngleSharp maybe of some help.
+
+When if there's no need to access the **DOM** or use **CSS Selectors**, you can use the `FetchingContext` (accessible using the `Fetching` property). For an example see [Textify](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessors/Textify.cs) post processore source code.
 
 ## Searcher
 To be a **PickAll** searcher a type mush inherit from the [Searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searcher.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/Searchers) which you can take as example.

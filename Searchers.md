@@ -1,5 +1,5 @@
 ## Reason
-A sercher service is configured in a `SearchContext` in order to produce a sequence of `ResultInfo`. Must be a subtype of `Searcher` and must override and mark `async` the following abstract method:
+A sercher service is configured in a `SearchContext` in order to produce a sequence of `ResultInfo`. It's a class that must be a subtype of `Searcher` and must override and mark `async` the following abstract method:
 ```csharp
 Task<IEnumerable<ResultInfo>> SearchAsync(string query)
 ```

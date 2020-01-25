@@ -2,7 +2,7 @@
 Like the project *motto* says **PickAll** is both **modular** and **extensible**, this means you can develop service in form or **searchers** or **post processors**. 
 
 ## Prerequisites
-To develop a **PickAll** service you can potentially use any main **.NET language** (**C#**, **F#** and **VB.NET**).
+To develop a **PickAll** service you can potentially use any main **.NET language** (**C#**, **F#** and **VB.NET**, _nothing else ha been tested_).
 
 Searchers are meant to scrape the web and this is why you have access to `IBrowsingContext` from [AngleSharp](https://anglesharp.github.io/) library via `Browsing` property (which is a property of the `SearchContext` bound to your service, in turn available via `Context` property).
 

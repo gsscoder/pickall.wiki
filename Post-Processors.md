@@ -1,5 +1,5 @@
 ## Reason
-A post processor service is a type that configured in a `SearchContext` will process a collection of `ResultInfo` producing a new one. Must be a subtype of `PostProcessor` and must override the following abstract method:
+A post processor service is a type that configured in a `SearchContext` will process a sequence of `ResultInfo` producing a new one. Must be a subtype of `PostProcessor` and must override the following abstract method:
 ```csharp
 IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)
 ```

@@ -8,12 +8,11 @@ It's also **mandatory** to define a constructor that accepts a single `object` p
 
 ## Built-In
 **PickAll** comes with following built-in post processors:
-* **Uniqueness**: removes duplicate results by URL
-* **Order**: orders results placing indexes of same number close by each other
-* [FuzzyMatch](#FuzzyMatch): compares a string against results descriptions
-* [Improve](#Improve): improves results computing word frequency to perform a subsequent search
-* [Wordify](#Wordify-and-Textify): reduces documents of results URLs to a collection of words
-* [Textify](#Wordify-and-Textify): extract all text from documents of results URLs
+* **Uniqueness**: removes duplicate results by URL.
+* **Order**: orders results placing indexes of same number close by each other.
+* [FuzzyMatch](#FuzzyMatch): compares a string against results descriptions.
+* [Improve](#Improve): improves results computing word frequency to perform a subsequent search.
+* [Textify](#Wordify-and-Textify): extract all text from documents of results URLs.
 
 ## FuzzyMatch
 FuzzyMatch post processors computes [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) between a given string and results descriptions. If the distance is out of the specified range, the result will be excluded. Is configured as follows:

@@ -6,4 +6,4 @@
 - [[Development]]
   - [Searcher](Development#Searcher)
   - [Post Processor](Development#Post-Processor)
-  - [Settings and Data Types](Development#Settings-and-Data-Types)
+  - [Settings and Data](Development#Settings-and-Data-Types)

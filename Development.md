@@ -162,4 +162,16 @@ var context = SearchContext.Default; // or whatever configuration you prefer
 
 context.SearchBegin += (sender, e) => Console.WriteLine($"Searching '{e.Query}' ...");
 ```
-`SearchBeginEventArgs` it is a very simple immutable type that allows the event handler to know the search query. 
+`SearchBeginEventArgs` it is a very simple immutable type that allows the event handler to know the search query.
+
+Anyway attacching events to services it's a responsability of the context.
+```csharp
+context.ResultCreated += (sender, e) => Console.WriteLine($"{e.Result.Url}");
+
+context.ResultProcessed += (sender, e) => Console.WriteLine($"{sender.GetType().Name}");
+```
+`ResultCreated` is fired when a searcher service get a result, while `ResultProcessed` if fired when a post processor has handled a `ResultInfo` instance.
+
+Both share the same [ResultHandledEventArgs](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Events.cs). `Result` property will own the `ResultInfo` of interest, while the `Type` property will discriminate searchers from postprocessor. To know the service that fired the event just query the `sender` type using reflection.
+
+In case of a searcher you can also cast `sender` to `Searcher` type and read the `Name` property (_that is exactly the same thing_).

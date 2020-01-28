@@ -172,6 +172,6 @@ context.ResultProcessed += (sender, e) => Console.WriteLine($"{sender.GetType().
 ```
 `ResultCreated` is fired when a searcher service get a result, while `ResultProcessed` if fired when a post processor has handled one of them. In both cases it is in form of `ResultInfo` instance.
 
-This is because both events are fired with [ResultHandledEventArgs](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Events.cs) class. `Result` property will own the `ResultInfo` of interest, while the `Type` property will discriminate searchers from post processors. To know the service that fired the event just query the `sender` type using reflection.
+This is because both events are fired with [ResultHandledEventArgs](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Events.cs) class. `Result` property will own the `ResultInfo` of interest, while the `Type` property will discriminate searchers from post processors. To know the service that fired the event just query the `sender` type using reflection (like in the example).
 
 In case of a searcher you can also cast `sender` to `Searcher` type and read the `Name` property (_that is exactly the same thing_).

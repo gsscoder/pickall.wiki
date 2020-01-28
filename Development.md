@@ -49,7 +49,7 @@ In this example we scrape fake Somewhere search engine inject a `query` into `so
 - Should (or better **must**) number results increasing `ResultInfo.Index` property.
 - Should create results using `Searcher.CreateResult` protected method.
 - Should not produce more results that ones assigned by **PickAll** kernel.
-  - This can be done inspecting `MaximumResults` property accessible via `Searcher.Policy` (of type [RuntimePolicy](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimePolicy.cs)).
+  - This can be done inspecting `MaximumResults` property accessible via `Searcher.Runtime` (of type [RuntimeInfo](https://github.com/gsscoder/pickall/blob/master/src/PickAll/RuntimeInfo.cs)).
   - Results should be limited as soon as possible. Avoid genereting them all and then returning a subset.
 - Should not produce too much results by default. **PickAll** is designed to be used with multiple searchers and join results. Producing a too long list of results violates its _founding philosophy_.
 

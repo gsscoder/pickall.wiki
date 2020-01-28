@@ -7,3 +7,4 @@
   - [Searcher](Development#Searcher)
   - [Post Processor](Development#Post-Processor)
   - [Settings and Data](Development#Settings-and-Data-Types)
+  - [Events](Development#Events)

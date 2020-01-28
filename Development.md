@@ -154,3 +154,12 @@ public class MyPostProcessor : PostProcessor
     }
 }
 ```
+
+### Events
+PickAll handle all events vai `SearchContext`. The context itself handles just one very basic event, that is when the search begins.
+```csharp
+var context = SearchContext.Default; // or whatever configuration you prefer
+
+context.SearchBegin += (sender, e) => Console.WriteLine($"Searching '{e.Query}' ...");
+```
+`SearchBeginEventArgs` it is a very simple immutable type that allows the event handler to know the search query. 

@@ -15,7 +15,7 @@ When if there's no need to access the **DOM** or use **CSS Selectors**, you can 
 ## Searcher
 To be a **PickAll** searcher a type mush inherit from the [Searcher](https://github.com/gsscoder/pickall/blob/master/src/PickAll/Searcher.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/Searchers) which you can take as example.
 
-A searcher must implement and mark **async** `Task<IEnumerable<ResultInfo>> SearchAsync(string)` method and supply a constructor that accepts a `System.Object` type. The latter is used to allow the searcher to consume an instance of its configuration settings.
+A searcher must implement `Task<IEnumerable<ResultInfo>> SearchAsync(string)` method and supply a constructor that accepts a `System.Object` type. The latter is used to allow the searcher to consume an instance of its configuration settings.
 
 It follows an example:
 ```csharp
@@ -56,7 +56,7 @@ In this example we scrape fake Somewhere search engine inject a `query` into `so
 ## Post Processor
 A **PickAll** post processor a type mush inherit from the [PostProcessor](https://github.com/gsscoder/pickall/blob/master/src/PickAll/PostProcessor.cs) base class. The library comes with [built-in searchers](https://github.com/gsscoder/pickall/tree/master/src/PickAll/PostProcessors) which you can take as example.
 
-Post processors must implement and mark **async** `IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)` method and supply a constructor that accepts a `System.Object` type. It's used to allow the post processor to consume an instance of its configuration settings.
+Post processors must implement `IEnumerable<ResultInfo> Process(IEnumerable<ResultInfo> results)` method and supply a constructor that accepts a `System.Object` type. It's used to allow the post processor to consume an instance of its configuration settings.
 
 It follows an example:
 ```csharp
